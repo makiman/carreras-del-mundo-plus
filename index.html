@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carreras del Mundo Plus</title>
+<style>body{margin:0;background:#0b1220;color:#fff;font:700 22px sans-serif;display:grid;place-items:center;height:100vh}</style></head>
+<body><div id="t">Cargando… / Loading…</div><script>
+Promise.all(['parte1.txt','parte2.txt','parte3.txt'].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.arrayBuffer()}))).then(b=>{
+ const all=new Uint8Array(b.reduce((a,x)=>a+x.byteLength,0));let o=0;for(const x of b){all.set(new Uint8Array(x),o);o+=x.byteLength}
+ const html=new TextDecoder('utf-8').decode(all);document.open();document.write(html);document.close()}).catch(e=>{document.getElementById('t').textContent='Error: '+e.message})
+</script></body></html>
